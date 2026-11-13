@@ -511,7 +511,9 @@ fun LoginRegisterScreen(
                                         idToken = googleIdTokenCredential.idToken,
                                         sessionManager = sessionManager,
                                         onSuccess = { onLoginSuccess() }, // Go to Dashboard!
-                                        onError = { /* Handle Error if you want */ }
+                                        onError = { errorMessage ->
+                                            android.util.Log.e("GoogleSignIn", "Backend Error: $errorMessage")
+                                        }
                                     )
                                 }
                             } catch (e: Exception) {
@@ -634,7 +636,9 @@ fun LoginRegisterScreen(
 
 
 
-
+// ———————————————————————————————————————————————————————————————————————
+// REGISTER SCREEN (Shown First)
+// ———————————————————————————————————————————————————————————————————————
 @Composable
 fun RegisterForm(
     onRegisterClick: (String, String, String) -> Unit,
@@ -828,38 +832,6 @@ fun AppBottomNavigation(
     }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // Helper Composable for Individual Navigation Items Designs and adjustments
 @Composable
 private fun RowScope.CustomNavItem(
@@ -1047,18 +1019,6 @@ fun FullscreenMenuOverlay(
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 @Composable
 fun MenuNavItem(
